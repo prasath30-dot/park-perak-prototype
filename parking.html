@@ -33,7 +33,7 @@ body{height:100dvh;min-height:0;display:flex;align-items:center;justify-content:
 
 /* Vehicle status */
 .vehicle-status{margin-top:10px;padding:11px;background:#edf9f0;border:1px solid #91cda0;border-radius:10px;color:#166534;font-size:12px}.vehicle-status.pending{background:#fff8dc;border-color:#e6cc69;color:#765400}.vehicle-status h3{margin:0 0 3px;font-size:14px;line-height:1.35}.vehicle-status p{margin:3px 0;line-height:1.45}.vehicle-status .status-actions{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}.vehicle-status .status-actions a,.vehicle-status .status-actions button{flex:1;min-height:36px;border:1px solid #b7cdbd;background:white;color:#171717;border-radius:8px;font:600 12px/1.3 'Segoe UI',Arial,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:7px 8px;cursor:pointer}.vehicle-status .status-actions .status-primary{background:#ffce32;border-color:#d4ae22}.vehicle-status .status-actions button{flex-basis:100%}.vehicle-status.pending .status-actions a,.vehicle-status.pending .status-actions button{border-color:#e6cc69}
-</style></head><body>
+</style><style>@media (max-width:960px), (hover:none) and (pointer:coarse){#pp-demo-controller{display:none!important}}</style></head><body>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
  <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM9 21v-7h6v7"/></symbol>
@@ -70,7 +70,7 @@ body{height:100dvh;min-height:0;display:flex;align-items:center;justify-content:
 <div class="quick-row"><button class="quick" id="favorite" type="button" aria-pressed="false">☆ Save favourite</button><button class="quick" id="recent" type="button" disabled>Recent location</button></div><div class="quick-row hidden" id="fav-row"><button class="quick" id="use-favorite" type="button"></button></div>
 <p class="rate-note hidden" id="rule-note"></p></section>
 <section class="form-card hidden" id="schedule-card" aria-live="polite"><div class="schedule-head"><strong id="schedule-title">Parking hours</strong><span id="schedule-badge" class="schedule-badge"></span></div><p class="muted" id="schedule-date"></p><div id="schedule-hours" class="schedule-hours"></div><p id="schedule-detail" class="muted"></p><a href="parking-info.html" class="small-link">Parking information</a></section>
-<section class="form-card" id="duration-card"><h2 class="field-title"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#clock"/></svg>Parking duration</h2><div class="coupon"><div class="coupon-label"><span>Hours</span></div><div class="hour-grid" id="hour-grid" role="group" aria-label="Select hours"></div><div class="coupon-divider"></div><div class="coupon-label"><span>Minutes</span></div><div class="minute-grid" role="group" aria-label="Select minutes"><button type="button" data-minute="0" aria-pressed="false">00</button><button type="button" data-minute="30" aria-pressed="true">30</button></div><button type="button" id="until-close" class="until-close" disabled aria-pressed="false">Until closing</button></div><div class="duration-display"><span>Selected duration</span><strong id="chosen-duration">30 min</strong></div><div class="summary" aria-live="polite"><div class="summary-row"><span>Parking rate</span><strong id="rate">—</strong></div><div class="summary-row"><span>Estimated start</span><strong id="start"></strong></div><div class="summary-row"><span>Estimated expiry</span><strong id="end"></strong></div><div class="summary-row total-row"><span>Total amount</span><strong id="total">—</strong></div></div><p class="rate-note">Parking starts after payment confirmation.</p><div id="daily-offer" class="daily-offer hidden"><strong>Save with a daily pass</strong><p id="daily-detail"></p><button type="button" id="daily-link">Choose daily pass</button></div></section>
+<section class="form-card" id="duration-card"><h2 class="field-title"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#clock"/></svg>Parking duration</h2><div class="coupon"><div class="coupon-label"><span>Hours</span></div><div class="hour-grid" id="hour-grid" role="group" aria-label="Select hours"></div><div class="coupon-divider"></div><div class="coupon-label"><span>Minutes</span></div><div class="minute-grid" role="group" aria-label="Select minutes"><button type="button" data-minute="0" aria-pressed="false">00</button><button type="button" data-minute="30" aria-pressed="true">30</button></div><button type="button" id="until-close" class="until-close" disabled aria-pressed="false">Until closing</button></div><div class="duration-display"><span>Selected duration</span><strong id="chosen-duration">30 min</strong></div><div class="summary" aria-live="polite"><div class="summary-row"><span>Parking rate</span><strong id="rate">—</strong></div><div class="summary-row"><span>Estimated start</span><strong id="start"></strong></div><div class="summary-row"><span>Estimated expiry</span><strong id="end"></strong></div><div class="summary-row total-row"><span>Total amount</span><strong id="total">—</strong></div></div><p class="rate-note" id="billing-note">Parking starts after payment confirmation.</p><div id="daily-offer" class="daily-offer hidden"><strong>Save with a daily pass</strong><p id="daily-detail"></p><button type="button" id="daily-link">Choose daily pass</button></div></section>
 <section id="free-card" class="form-card free-card hidden" aria-live="polite"><span class="free-icon">✓</span><h2 id="free-title">No payment needed</h2><p id="free-text" class="muted"></p><strong class="free-amount">RM 0.00</strong><a class="button primary" href="dashboard.html">Back to home</a></section>
 </form>
 </main>
@@ -84,7 +84,7 @@ body{height:100dvh;min-height:0;display:flex;align-items:center;justify-content:
 </div></nav>
 <div class="home-indicator" aria-hidden="true"></div>
 </div>
-<script src="demo-clock.js"></script>
+<script src="demo-clock.js?v=desktop-controls-20261207"></script>
 <script src="parking-rules.js"></script>
 <script>
 (function(){
@@ -118,10 +118,13 @@ function block(text,href,label){$('blocked').replaceChildren(document.createText
 function refresh(){
  const now=DemoClock.now(),l=loc(),selected=!!l.council&&!!l.zone,opts=selected?optionsFor(l,now):{},a=selected?ParkingRules.availability(l.council,l.zone,now,opts):null;
  $('phone-time').textContent=DemoClock.parts(now).time;
- const max=a?.canPay?Math.min(660,a.maxMinutes):0;
- const validDur=n=>n>0&&n<=max+1e-8&&n<=660;
- if(max>0&&!validDur(duration)){duration=Math.min(30,max);untilClosing=max<30;}
- if(max>0&&untilClosing)duration=max;
+ const max=a?.canPay?Math.min(660,Math.ceil(a.maxMinutes/30)*30):0;
+ const validDur=n=>n>0&&n<=max&&n%30===0;
+ if(max>0){
+  if(untilClosing)duration=max;
+  else if(duration>max){duration=max;untilClosing=true;}
+  else if(!validDur(duration))duration=Math.min(30,max);
+ }
  const q=max>0?ParkingRules.quote(l.council,l.zone,now,duration,opts):null;
  const pass=q?ParkingRules.coveringPass(state.passes,{...l,vehicle:selectedVehicle(),start:q.start,end:q.end}):null;
  const free=!!a&&a.ok&&['free-day','before-hours','after-hours'].includes(a.reason);
@@ -139,7 +142,8 @@ function refresh(){
  document.querySelectorAll('[data-hour]').forEach(b=>{const n=Number(b.dataset.hour);b.disabled=!(validDur(n*60)||validDur(n*60+30));b.setAttribute('aria-pressed',String(max>0&&!untilClosing&&n===h));});
  document.querySelectorAll('[data-minute]').forEach(b=>{const n=Number(b.dataset.minute);b.disabled=!validDur(h*60+n);b.setAttribute('aria-pressed',String(max>0&&!untilClosing&&m===n));});
  $('until-close').disabled=max<=0;$('until-close').setAttribute('aria-pressed',String(max>0&&untilClosing));
- $('chosen-duration').textContent=q?durationText(q.chargedMinutes):'—';$('rate').textContent=q?money(q.rate)+' / hour':'—';$('start').textContent=q?time(q.start):'—';$('end').textContent=q?time(q.end):'—';$('total').textContent=pass?'RM 0.00':q?money(q.amount):'—';
+ $('chosen-duration').textContent=q?durationText(q.blocks*30):'—';$('rate').textContent=q?money(q.rate)+' / hour':'—';$('start').textContent=q?time(q.start):'—';$('end').textContent=q?time(q.end):'—';$('total').textContent=pass?'RM 0.00':q?money(q.amount):'—';
+ $('billing-note').textContent=q&&q.end===q.close?'Billed in 30-minute blocks. Parking is covered until '+time(q.close)+'.':'Parking starts after payment confirmation.';
  const pending=ParkingRules.pendingFor(state,selectedVehicle()),active=ParkingRules.sessionFor(state,selectedVehicle(),now);
  const locked=!!(pending||active);
  show('vehicle-status',locked);show('location-card',!locked);show('schedule-card',!locked&&selected);show('duration-card',!locked&&!free);show('free-card',!locked&&(free||!!pass));
@@ -160,10 +164,10 @@ function refresh(){
  show('blocked',false);
  const invalidGuest=guest&&!!$('guest-plate').value.trim()&&!validPlate($('guest-plate').value);show('guest-error',invalidGuest);$('guest-plate').setAttribute('aria-invalid',String(invalidGuest));$('continue').disabled=!!(pending||active||!q||pass||!selectedVehicle()||!(q.amount>0));show('continue',!locked&&!free&&!pass);refreshQuick();
 }
-function storeDraft(q,opts){const l=loc();delete state.paymentDraft;delete state.passDraft;state.parkingDraft={type:'parking',vehicle:selectedVehicle(),council:ParkingRules.getCouncil(l.council).name,councilId:l.council,zone:l.zone,zoneName:ParkingRules.getZone(l.council,l.zone).name,duration:q.chargedMinutes,requestedMinutes:duration,rate:q.rate,cost:q.amount,amount:q.amount,start:q.start,end:q.end,closing:q.close,allowDemo:opts.allowDemo===true,untilClosing};state.recentLocation=l;DemoClock.save();}
-initVehicles(state.parkingDraft?.vehicle);applyLocation(state.parkingDraft||state.selectedLocation||state.recentLocation);if(Number.isFinite(state.parkingDraft?.duration))duration=state.parkingDraft.duration;untilClosing=state.parkingDraft?.untilClosing===true;
+function storeDraft(q,opts){const l=loc();delete state.paymentDraft;delete state.passDraft;state.parkingDraft={type:'parking',vehicle:selectedVehicle(),council:ParkingRules.getCouncil(l.council).name,councilId:l.council,zone:l.zone,zoneName:ParkingRules.getZone(l.council,l.zone).name,duration:q.chargedMinutes,requestedMinutes:duration,billedMinutes:q.blocks*30,rate:q.rate,cost:q.amount,amount:q.amount,start:q.start,end:q.end,closing:q.close,allowDemo:opts.allowDemo===true,untilClosing};state.recentLocation=l;DemoClock.save();}
+initVehicles(state.parkingDraft?.vehicle);applyLocation(state.parkingDraft||state.selectedLocation||state.recentLocation);if(Number.isFinite(state.parkingDraft?.requestedMinutes??state.parkingDraft?.duration))duration=Math.ceil((state.parkingDraft.requestedMinutes??state.parkingDraft.duration)/30)*30;untilClosing=state.parkingDraft?.untilClosing===true;
 // Hours
-for(let h=0;h<=11;h++){const b=document.createElement('button');b.type='button';b.dataset.hour=h;b.textContent=String(h).padStart(2,'0');b.setAttribute('aria-label',h+' hours');b.addEventListener('click',()=>{const max=Math.min(660,current?.a?.maxMinutes||0);const candidate=h*60+(duration%60===30?30:0);duration=candidate>0&&candidate<=max?candidate:h*60>0&&h*60<=max?h*60:30;untilClosing=false;refresh();});$('hour-grid').append(b);}
+for(let h=0;h<=11;h++){const b=document.createElement('button');b.type='button';b.dataset.hour=h;b.textContent=String(h).padStart(2,'0');b.setAttribute('aria-label',h+' hours');b.addEventListener('click',()=>{const max=Math.min(660,Math.ceil((current?.a?.maxMinutes||0)/30)*30);const candidate=h*60+(duration%60===30?30:0);duration=candidate>0&&candidate<=max?candidate:h*60>0&&h*60<=max?h*60:30;untilClosing=false;refresh();});$('hour-grid').append(b);}
 // Minutes
 for(const b of document.querySelectorAll('[data-minute]'))b.onclick=()=>{duration=Math.floor(duration/60)*60+Number(b.dataset.minute);untilClosing=false;refresh();};
 $('until-close').onclick=()=>{untilClosing=true;refresh();};$('council').onchange=()=>{show('location-feedback',false);duration=30;untilClosing=false;refresh();};$('vehicle').onchange=refresh;$('other-vehicle').onclick=()=>{guestMode(!guest,true);refresh();};$('guest-plate').oninput=()=>{const el=$('guest-plate');const pos=el.selectionStart;el.value=el.value.toUpperCase();el.setSelectionRange(pos,pos);refresh();};

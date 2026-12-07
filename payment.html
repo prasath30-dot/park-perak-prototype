@@ -31,7 +31,7 @@ body{height:100dvh;min-height:0;display:flex;align-items:center;justify-content:
 .steps span:nth-child(2){background:#ffce32}.payment-main{padding-top:15px}.payment-main .form-card{padding:14px}.payment-main .field-title{margin-bottom:12px}.details{display:grid;gap:10px}.detail{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;font-size:12px}.detail span{color:#656565;flex-shrink:0}.detail strong{text-align:right;max-width:70%;font-size:13px;line-height:1.4}.plate{background:#171717;color:white;border-radius:5px;padding:3px 9px;letter-spacing:1px}.amount-card{background:#fff6d6;border-color:#f2df9a;display:flex;justify-content:space-between;align-items:center;gap:10px}.amount-card strong{font-size:29px;letter-spacing:-.8px;white-space:nowrap}.method{display:flex;align-items:center;gap:10px;border:1px solid #ddd;border-radius:11px;padding:10px;margin-top:8px;cursor:pointer;min-height:57px;background:white}.method:has(input:checked){background:#fff9e3;border-color:#af8700;box-shadow:inset 0 0 0 1px #af8700}.method input{accent-color:#171717;margin:0;width:17px;height:17px;flex-shrink:0}.method-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#f1f1f1;flex-shrink:0}.method:has(input:checked) .method-icon{background:#ffce32}.method strong{display:block;font-size:13px}.method small{display:block;color:#656565;font-size:11px;line-height:1.35}.method-info{font-size:12px;margin:8px 0 0;color:#656565}.error-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.error-actions a,.error-actions button{padding:8px 10px;font-size:12px;font-weight:700;border:1px solid #aa8a26;background:white;border-radius:8px;color:#171717;min-height:36px}.security{display:flex;align-items:flex-start;gap:8px;font-size:11px;color:#656565;margin:9px 0 3px}.security svg{margin-top:1px}.footer-action .continue{font-size:13px}.footer-action .cancel{min-width:69px}.review-empty{text-align:center;padding:24px 16px}.review-empty .button{margin-top:15px}.payment-main .error{line-height:1.5}.pay-note{font-size:11px;color:#656565;text-align:center;padding:2px 0 4px;background:white;flex-shrink:0}
 
 .payment-main .form-card{padding:10px 12px;margin-bottom:8px}.payment-main .field-title{margin-bottom:6px}.details{gap:4px}.method{min-height:47px;padding:6px 8px;margin-top:5px}.steps{margin:7px 0 9px}.payment-main .amount-card{min-height:54px}.amount-card .muted{display:none}.method-icon{width:32px;height:32px}.amount-card strong{font-size:26px}.payment-main .heading{font-size:24px}.method-info{margin-top:6px}.security{margin:5px 0 0}.footer-action .continue:disabled{opacity:.55;cursor:not-allowed}.error .block-link{font-weight:700;text-decoration:underline;color:inherit}
-</style></head><body>
+</style><style>@media (max-width:960px), (hover:none) and (pointer:coarse){#pp-demo-controller{display:none!important}}</style></head><body>
 <!-- Inline SVG icons keep the page usable offline. -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
  <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM9 21v-7h6v7"/></symbol>
@@ -82,7 +82,7 @@ body{height:100dvh;min-height:0;display:flex;align-items:center;justify-content:
 </div></nav>
 <div class="home-indicator" aria-hidden="true"></div>
 </div>
-<script src="demo-clock.js"></script>
+<script src="demo-clock.js?v=desktop-controls-20261207"></script>
 <script src="parking-rules.js"></script>
 <script>
 (function(){
@@ -115,12 +115,12 @@ function getQuote(d,now){
   if(!Number.isFinite(d.start)||ParkingRules.localParts(d.start).date!==ParkingRules.localParts(now).date)return problem('Parking date has changed.',page,'Review parking');
   const a=ParkingRules.availability(c.id,zone,now,opts);
   if(!a.canPay)return problem(a.ok&&['free-day','after-hours','before-hours'].includes(a.reason)?'No parking payment is required now.':'Parking rules are unavailable.',page,'Review parking');
-  const max=Math.min(660,a.maxMinutes),n=d.untilClosing?max:(d.requestedMinutes??d.duration);
+  const max=Math.min(660,Math.ceil(a.maxMinutes/30)*30),n=d.untilClosing?max:(d.requestedMinutes??d.duration);
   if(!Number.isFinite(n)||n<=0||n>max+1e-7)return problem('Selected duration exceeds today’s parking hours.',page,'Edit duration');
   const q=ParkingRules.quote(c.id,zone,now,n,opts);
   if(!(q.amount>0))return problem('Parking fee is unavailable.',page,'Review parking');
   if(ParkingRules.coveringPass(state.passes,{vehicle:d.vehicle,council:c.id,zone,start:q.start,end:q.end}))return problem('Your parking pass already covers this session.','active.html','View pass');
-  return {...d,type,council:c.name,councilId:c.id,zone,start:q.start,end:q.end,duration:q.chargedMinutes,amount:q.amount,rate:q.rate,closing:q.close,allowDemo:opts.allowDemo};
+  return {...d,type,council:c.name,councilId:c.id,zone,start:q.start,end:q.end,duration:q.chargedMinutes,requestedMinutes:n,billedMinutes:q.blocks*30,amount:q.amount,rate:q.rate,closing:q.close,allowDemo:opts.allowDemo};
  }
  // Passes
  if(!Number.isFinite(d.start)||!Number.isFinite(d.end)||d.end<=Math.max(now,d.start))return problem('Select a valid pass period.',page,'Edit pass');
@@ -146,8 +146,8 @@ function render(){
  $('details-title').textContent=type==='parking'?'Parking details':types[type]+' details';
  $('fee-label').textContent=type==='parking'?'Parking fee':types[type];
  $('vehicle').textContent=q.vehicle;$('council').textContent=q.council;
- $('duration-label').textContent=type==='daily'||type==='monthly'?'Pass period':'Duration';
- $('duration').textContent=type==='daily'||type==='monthly'?(q.units||1)+' '+(type==='daily'?'day':'month')+((q.units||1)>1?'s':''):durationText(q.duration);
+ $('duration-label').textContent=type==='daily'||type==='monthly'?'Pass period':type==='parking'?'Billed duration':'Duration';
+ $('duration').textContent=type==='daily'||type==='monthly'?(q.units||1)+' '+(type==='daily'?'day':'month')+((q.units||1)>1?'s':''):durationText(q.billedMinutes??q.duration);
  $('start-label').textContent=type==='utc'?'Entry time':type==='parking'?'Estimated start':'Valid from';
  $('end-label').textContent=type==='utc'?'Payment time':type==='parking'?'Estimated expiry':'Valid until';
  $('start').textContent=time(q.start);$('end').textContent=time(q.end);show('rate-row',type==='parking');$('rate').textContent=type==='parking'?money(q.rate)+' / hour':'—';
@@ -162,7 +162,7 @@ $('payment-form').onsubmit=e=>{
  const q=current,now=DemoClock.now();if(!shown||shown.amount!==q.amount||shown.type!==q.type)return;
  submitting=true;$('confirm').disabled=true;
  const m=method(),wallet=m==='wallet',id='PP-'+now.toString(36).toUpperCase()+'-'+(state.transactions.length+1).toString(36).toUpperCase();
- const tx={id,ref:id,reference:id,type:types[q.type],kind:q.type,status:wallet?'Successful':'Pending',amount:q.amount,cost:q.amount,method:({wallet:'Park@Perak Wallet',bank:'Online Banking (FPX)',ewallet:'Touch n Go eWallet'})[m],paymentMethod:m,date:now,time:now,createdAt:now,vehicle:q.vehicle,council:q.council,councilId:q.councilId,zone:q.zone,duration:q.duration,requestedMinutes:q.requestedMinutes??q.duration,rate:q.rate,start:wallet?q.start:null,end:wallet?q.end:null,quoteStart:q.start,quoteEnd:q.end,closing:q.closing,untilClosing:q.untilClosing===true,allowDemo:q.allowDemo===true,units:q.units??1,sessionId:q.sessionId,sourcePage:pages[q.type]};
+ const tx={id,ref:id,reference:id,type:types[q.type],kind:q.type,status:wallet?'Successful':'Pending',amount:q.amount,cost:q.amount,method:({wallet:'Park@Perak Wallet',bank:'Online Banking (FPX)',ewallet:'Touch n Go eWallet'})[m],paymentMethod:m,date:now,time:now,createdAt:now,vehicle:q.vehicle,council:q.council,councilId:q.councilId,zone:q.zone,duration:q.duration,requestedMinutes:q.requestedMinutes??q.duration,billedMinutes:q.billedMinutes,rate:q.rate,start:wallet?q.start:null,end:wallet?q.end:null,quoteStart:q.start,quoteEnd:q.end,closing:q.closing,untilClosing:q.untilClosing===true,allowDemo:q.allowDemo===true,units:q.units??1,sessionId:q.sessionId,sourcePage:pages[q.type]};
  if(wallet){state.balance=(Math.round(state.balance*100)-Math.round(q.amount*100))/100;tx.confirmedAt=now;
   if(q.type==='parking')ParkingRules.addSession(state,{vehicle:q.vehicle,council:q.council,councilId:q.councilId,zone:q.zone,duration:q.duration,rate:q.rate,cost:q.amount,start:q.start,end:q.end,closing:q.closing,allowDemo:q.allowDemo,id,transactionId:id});
   if(q.type==='daily'||q.type==='monthly')state.passes.unshift({id,transactionId:id,type:q.type,status:'Successful',vehicle:q.vehicle,council:q.council,councilId:q.councilId,zone:q.zone,start:q.start,end:q.end,amount:q.amount,units:q.units??1});

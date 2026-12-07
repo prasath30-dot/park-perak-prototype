@@ -33,7 +33,7 @@ body{height:100dvh;min-height:0;display:flex;align-items:center;justify-content:
 .payment-main .form-card{padding:10px 12px;margin-bottom:8px}.payment-main .field-title{margin-bottom:6px}.details{gap:4px}.method{min-height:47px;padding:6px 8px;margin-top:5px}.steps{margin:7px 0 9px}.payment-main .amount-card{min-height:54px}.amount-card .muted{display:none}.method-icon{width:32px;height:32px}.amount-card strong{font-size:26px}.payment-main .heading{font-size:24px}.method-info{margin-top:6px}.security{margin:5px 0 0}.footer-action .continue:disabled{opacity:.55;cursor:not-allowed}.error .block-link{font-weight:700;text-decoration:underline;color:inherit}
 
 .payment-main{padding-top:12px}.heading{margin:0 0 10px}.hour-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.coupon{padding:8px}.coupon button{min-height:35px}.coupon-divider{margin:8px 0}.coupon-label{margin-bottom:5px}.until{width:100%;margin-top:7px}.active-tag{color:#166534;background:#ebfff0;border:1px solid #6fbe81;border-radius:20px;padding:3px 8px;font-size:11px;margin-left:auto}.detail strong{max-width:65%;text-align:right}.amount-card{display:flex;justify-content:space-between;align-items:center}.error p{margin:4px 0}.method-info:empty{display:none}.form-card .details{font-size:12px}.closing-note{font-size:12px;color:#166534;margin-top:5px}.footer-action{padding:8px 12px}.main{padding-left:12px;padding-right:12px}.method{min-height:44px}.form-card{margin-bottom:7px}.coupon button:disabled{opacity:.32}.coupon button[aria-pressed=true]:disabled{background:white}.remaining{font-variant-numeric:tabular-nums}.error-actions a,.error-actions button{font-size:12px}
-</style></head><body>
+</style><style>@media (max-width:960px), (hover:none) and (pointer:coarse){#pp-demo-controller{display:none!important}}</style></head><body>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
  <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM9 21v-7h6v7"/></symbol>
@@ -63,7 +63,7 @@ body{height:100dvh;min-height:0;display:flex;align-items:center;justify-content:
 <section class="form-card hidden" id="session"><h2 class="field-title"><svg fill="none" stroke="currentColor" stroke-width="1.8"><use href="#car"/></svg>Current parking <span class="active-tag">● Active</span></h2><div class="details"><div class="detail"><span>Vehicle</span><strong id="vehicle"></strong></div><div class="detail"><span>Local Council (PBT)</span><strong id="council"></strong></div><div class="detail"><span>Time remaining</span><strong class="remaining" id="remaining"></strong></div><div class="detail"><span>Current expiry</span><strong id="expiry"></strong></div></div></section>
 <form id="extension-form" class="hidden">
 <section class="form-card"><h2 class="field-title"><svg fill="none" stroke="currentColor" stroke-width="1.8"><use href="#clock"/></svg>Additional duration</h2><div class="coupon"><div class="coupon-label">Hours</div><div class="hour-grid" id="hours"></div><div class="coupon-divider"></div><div class="coupon-label">Minutes</div><div class="minute-grid" id="minutes"></div><button type="button" class="until" id="until">Until closing</button></div></section>
-<section class="form-card"><div class="details"><div class="detail"><span>Additional duration</span><strong id="duration"></strong></div><div class="detail"><span>New expiry</span><strong id="new-expiry" style="color:#166534"></strong></div></div><div class="summary total-row" style="display:flex;justify-content:space-between;align-items:center"><b>Additional amount</b><strong id="total">RM 0.00</strong></div></section>
+<section class="form-card"><div class="details"><div class="detail"><span>Billed duration</span><strong id="duration"></strong></div><div class="detail"><span>New expiry</span><strong id="new-expiry" style="color:#166534"></strong></div></div><div class="summary total-row" style="display:flex;justify-content:space-between;align-items:center"><b>Additional amount</b><strong id="total">RM 0.00</strong></div></section>
 <section class="form-card"><h2 class="field-title"><svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#wallet"/></svg>Payment method</h2>
 <label class="method"><input type="radio" name="method" value="wallet" checked><span class="method-icon"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#wallet"/></svg></span><span><strong>Park@Perak Wallet</strong><small id="balance">Available balance: RM 15.00</small></span></label>
 <label class="method"><input type="radio" name="method" value="bank"><span class="method-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 9h18L12 3zM5 10v8m5-8v8m4-8v8m5-8v8M3 21h18M3 18h18"/></svg></span><span><strong>Online banking</strong><small>FPX</small></span></label>
@@ -71,7 +71,7 @@ body{height:100dvh;min-height:0;display:flex;align-items:center;justify-content:
 <p class="method-info" id="method-info"></p>
 <div class="error hidden" id="insufficient" role="alert"><strong>Insufficient wallet balance</strong><p>Top up your wallet or choose another payment method.</p><div class="error-actions"><a href="topup.html" id="topup">Top up wallet</a><button type="button" id="change-method">Change payment method</button></div></div></section>
 </form></main><div class="footer-action hidden" id="actions"><a class="cancel" href="active.html" id="cancel">Cancel</a><button type="submit" form="extension-form" class="continue" id="confirm">Confirm extension</button></div><div class="home-indicator"></div></div>
-<script src="demo-clock.js"></script><script src="parking-rules.js"></script><script>
+<script src="demo-clock.js?v=desktop-controls-20261207"></script><script src="parking-rules.js"></script><script>
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id),state=DemoClock.loadState();
@@ -100,8 +100,9 @@ function render(){
  if(!active)return block('No active parking session.','parking.html','Start parking');
  const base=ParkingRules.extensionQuote(a,30,opts(a));
  if(!base.canPay||!(base.amount>0))return block(base.reason==='closing-limit'?'Parking is already paid until closing.':'Parking extension is unavailable.','active.html','View parking');
- const max=Math.min(660,base.maxMinutes);
- if(until||!valid(selected,max)){selected=until||max<30?max:Math.min(30,max);until=until||max<30;}
+ const max=Math.min(660,Math.ceil(base.maxMinutes/30)*30);
+ if(until||selected>max){selected=max;until=true;}
+ else if(!valid(selected,max)||selected%30!==0)selected=Math.min(30,max);
  const q=ParkingRules.extensionQuote(a,selected,opts(a));
  if(!q.canPay||!(q.amount>0))return block('Parking extension is unavailable.','active.html','View parking');
  if(ParkingRules.coveringPass(state.passes,{vehicle:a.vehicle,council:a.councilId||a.council,zone:a.zone,start:a.end,end:q.end}))return block('Your parking pass covers this extension.','active.html','View pass');
@@ -109,7 +110,7 @@ function render(){
  const h=Math.floor(selected/60),m=Math.round(selected)%60;
  hours.forEach((b,i)=>{b.disabled=!(valid(i*60,max)||valid(i*60+30,max));b.setAttribute('aria-pressed',String(!until&&i===h));});
  mins.forEach((b,i)=>{const n=i*30;b.disabled=!valid(h*60+n,max);b.setAttribute('aria-pressed',String(!until&&m===n));});
- $('until').setAttribute('aria-pressed',String(until));$('duration').textContent=duration(q.chargedMinutes);$('new-expiry').textContent=time(q.end);$('total').textContent=money(q.amount);
+ $('until').setAttribute('aria-pressed',String(until));$('duration').textContent=duration(q.blocks*30);$('new-expiry').textContent=time(q.end);$('total').textContent=money(q.amount);
  const wallet=method()==='wallet',low=wallet&&Math.round(state.balance*100)<Math.round(q.amount*100);
  $('balance').textContent='Available balance: '+money(state.balance);show('insufficient',low);
  $('method-info').textContent=wallet?(low?'':'Balance after payment: '+money((Math.round(state.balance*100)-Math.round(q.amount*100))/100)):'Payment will be verified before confirmation.';
@@ -119,7 +120,7 @@ function render(){
 $('extension-form').onsubmit=e=>{e.preventDefault();if(submitting)return;const shown=current;render();if(!current||$('confirm').disabled||!shown||shown.q.amount!==current.q.amount||shown.q.end!==current.q.end)return;
  const {a,q}=current,now=DemoClock.now(),m=method(),wallet=m==='wallet',id='PP-'+now.toString(36).toUpperCase()+'-'+(state.transactions.length+1).toString(36).toUpperCase();
  submitting=true;$('confirm').disabled=true;
- const tx={id,ref:id,reference:id,type:'Parking Extension',kind:'extension',status:wallet?'Successful':'Pending',amount:q.amount,cost:q.amount,method:({wallet:'Park@Perak Wallet',bank:'Online Banking (FPX)',ewallet:'Touch n Go eWallet'})[m],paymentMethod:m,date:now,time:now,createdAt:now,vehicle:a.vehicle,council:a.council,councilId:a.councilId,zone:a.zone,duration:q.chargedMinutes,requestedMinutes:q.chargedMinutes,rate:q.rate,start:wallet?a.end:null,end:wallet?q.end:null,quoteStart:a.end,quoteEnd:q.end,closing:q.close,allowDemo:opts(a).allowDemo,sessionId:a.id,sourcePage:'extend.html'};
+ const tx={id,ref:id,reference:id,type:'Parking Extension',kind:'extension',status:wallet?'Successful':'Pending',amount:q.amount,cost:q.amount,method:({wallet:'Park@Perak Wallet',bank:'Online Banking (FPX)',ewallet:'Touch n Go eWallet'})[m],paymentMethod:m,date:now,time:now,createdAt:now,vehicle:a.vehicle,council:a.council,councilId:a.councilId,zone:a.zone,duration:q.chargedMinutes,requestedMinutes:selected,billedMinutes:q.blocks*30,untilClosing:until,rate:q.rate,start:wallet?a.end:null,end:wallet?q.end:null,quoteStart:a.end,quoteEnd:q.end,closing:q.close,allowDemo:opts(a).allowDemo,sessionId:a.id,sourcePage:'extend.html'};
  if(wallet){state.balance=(Math.round(state.balance*100)-Math.round(q.amount*100))/100;tx.confirmedAt=now;a.end=q.end;a.duration=Number(a.duration||0)+q.chargedMinutes;a.cost=Math.round((Number(a.cost||0)+q.amount)*100)/100;a.transactionId=id;}
  state.transactions.unshift(tx);state.lastTransactionId=id;state.paymentTransactionId=id;delete state.extensionDraft;delete state.returnTo;DemoClock.save();DemoClock.go('payment-status.html');
 };
